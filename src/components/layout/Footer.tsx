@@ -56,7 +56,7 @@ export function Footer() {
               <Image src={logo} width={150} height={60} alt="TrendBurst" className="h-auto w-[150px]" />
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-gray-400">
-              Your number 1 e-commerce comparison site. See the Top 5 best-selling products on Amazon, eBay and Walmart,
+              Your number 1 e-commerce comparison site. See the Top 10 best-selling products on Amazon, eBay and Walmart,
               updated every 48 hours.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-400">

@@ -29,8 +29,8 @@ function subscribeHowto(onChange: () => void) {
 }
 
 const STEPS = [
-  { icon: MousePointerClick, title: "Pick a marketplace", text: "Amazon, eBay or Walmart. Each one has its own Top 5." },
-  { icon: Trophy, title: "Read the Top 5", text: "#1 sells the best. Each product has its own colour, in the charts and on its card." },
+  { icon: MousePointerClick, title: "Pick a marketplace", text: "Amazon, eBay or Walmart. Each one has its own Top 10." },
+  { icon: Trophy, title: "Read the Top 10", text: "#1 sells the best. Each product has its own colour, in the charts and on its card." },
   { icon: Heart, title: "Save what you like", text: "Tap the heart. My Products shows how its price and place change." },
 ];
 
@@ -143,7 +143,7 @@ function HomeContent() {
                 )}
 
                 <span className="mt-5 flex items-center gap-2 font-semibold text-[#00EAFF]">
-                  See the {mp.label} Top 5 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  See the {mp.label} Top 10 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             );

@@ -36,10 +36,10 @@ function MarketplaceContent({ marketplace, access }: { marketplace: MarketplaceI
         title={
           <span className="flex items-center gap-3">
             <MarketplaceLogo marketplace={info} size={44} />
-            {info.label} Top 5
+            {info.label} Top 10
           </span>
         }
-        subtitle={`The 5 best-selling products on ${info.label}${categoryName ? ` in ${categoryName}` : ""} right now. #1 is selling the best.`}
+        subtitle={`The 10 best-selling products on ${info.label}${categoryName ? ` in ${categoryName}` : ""} right now. #1 is selling the best.`}
       >
         <RefreshStatus />
       </PageHeader>
@@ -68,11 +68,19 @@ function MarketplaceContent({ marketplace, access }: { marketplace: MarketplaceI
         <>
           <ChartCarousel items={items} />
 
-          <section className="space-y-4" aria-label={`${info.label} Top 5 products`}>
-            <h2 className="text-xl font-bold text-white">The Top 5, from best to fifth</h2>
-            {items.map((product) => (
+          <section className="space-y-4" aria-label={`${info.label} Top 10 products`}>
+            <h2 className="text-xl font-bold text-white">The Top 10, from best to tenth</h2>
+            {/* #1–#3 get the big cards; #4–#10 a slimmer row so the page stays short. */}
+            {items.slice(0, 3).map((product) => (
               <TopProductCard key={product.id} product={product} onOpen={setOpenId} />
             ))}
+            {items.length > 3 && (
+              <div className="space-y-2 pt-2">
+                {items.slice(3).map((product) => (
+                  <TopProductCard key={product.id} product={product} onOpen={setOpenId} compact />
+                ))}
+              </div>
+            )}
           </section>
         </>
       )}

@@ -64,7 +64,7 @@ export function FeaturesHeroSection() {
             variants={itemVariants}
             className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed"
           >
-            See the Top 5 best-selling products on Amazon, eBay and Walmart.
+            See the Top 10 best-selling products on Amazon, eBay and Walmart.
             Easy charts. Updated every 48 hours. Made for dropshippers and
             beginners.
           </motion.p>

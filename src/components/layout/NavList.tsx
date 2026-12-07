@@ -21,7 +21,7 @@ interface NavGroup {
 export const navGroups: NavGroup[] = [
   { items: [{ label: "Home", href: "/dashboard", icon: Home }] },
   {
-    title: "Top 5 lists",
+    title: "Top 10 lists",
     items: MARKETPLACE_LIST.map((m) => ({ label: m.label, href: m.href, marketplace: m })),
   },
   {

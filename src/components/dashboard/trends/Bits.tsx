@@ -115,7 +115,7 @@ export function CategoryPicker({
 
   return (
     <div className="space-y-3">
-      <p className="text-sm font-medium text-gray-400">Show the Top 5 for:</p>
+      <p className="text-sm font-medium text-gray-400">Show the Top 10 for:</p>
       {/* Phones: one row that scrolls sideways (the fade shows there is more). Bigger screens: chips wrap. */}
       <div className="-mr-4 flex gap-2 overflow-x-auto pr-8 pb-1 [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:[mask-image:none]">
         <button type="button" aria-pressed={value === "all"} className={chip(value === "all")} onClick={() => onChange("all")}>
@@ -138,7 +138,7 @@ export function CategoryPicker({
       {locked && showUpsell && (
         <div className="flex flex-col gap-3 rounded-2xl border border-[#DF11EE]/40 bg-[#DF11EE]/10 px-4 py-3 text-sm text-[#F5B8FF] sm:flex-row sm:items-center">
           <Lock className="hidden size-5 shrink-0 sm:block" />
-          <p className="flex-1">Top 5 lists for each category come with the Add-on. Your plan shows the Top 5 across all categories.</p>
+          <p className="flex-1">Top 10 lists for each category come with the Add-on. Your plan shows the Top 10 across all categories.</p>
           <Link href="/dashboard/settings#plans" className="rounded-xl bg-[#DF11EE] px-4 py-2 text-center font-semibold text-white hover:opacity-90">
             Get the Add-on
           </Link>

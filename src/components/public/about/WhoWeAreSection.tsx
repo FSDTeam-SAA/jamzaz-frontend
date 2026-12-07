@@ -6,7 +6,7 @@ import type { AboutContent } from "@/types/content.types";
 
 const stats = [
   { label: "Marketplaces", value: "3" },
-  { label: "Per Marketplace", value: "Top 5" },
+  { label: "Per Marketplace", value: "Top 10" },
   { label: "Free Trial", value: "3 Days" },
   { label: "Refresh Rate", value: "48H" },
 ];
@@ -15,7 +15,7 @@ const DEFAULT: AboutContent["whoWeAre"] = {
   title: "Who",
   highlight: "We Are",
   paragraphs: [
-    "TrendBurst is your number 1 e-commerce comparison site. We show the Top 5 best-selling products on Amazon, eBay and Walmart.",
+    "TrendBurst is your number 1 e-commerce comparison site. We show the Top 10 best-selling products on Amazon, eBay and Walmart.",
     "Our goal is to help businesses track performance, monitor pricing patterns, and understand market dynamics so they can make informed, data-driven decisions and stay ahead in competitive online markets.",
   ],
   stats,

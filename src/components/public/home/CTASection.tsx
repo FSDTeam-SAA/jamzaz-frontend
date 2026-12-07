@@ -31,8 +31,8 @@ export function CTASection() {
 
             <p className="mx-auto mb-9 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
               {loggedIn
-                ? "Your Top 5 lists for Amazon, eBay and Walmart are waiting on your dashboard."
-                : "Start your 3-day free trial and see the Top 5 products on Amazon, eBay and Walmart with TrendBurst."}
+                ? "Your Top 10 lists for Amazon, eBay and Walmart are waiting on your dashboard."
+                : "Start your 3-day free trial and see the Top 10 products on Amazon, eBay and Walmart with TrendBurst."}
             </p>
 
             <StartLink className="group inline-flex items-center gap-3 rounded-2xl bg-cyan-400 px-8 py-4 text-lg font-semibold text-slate-900 shadow-[0_0_30px_rgba(6,182,212,0.3)] transition-all duration-300 hover:scale-[1.03] hover:bg-cyan-300 hover:shadow-[0_0_50px_rgba(6,182,212,0.5)] sm:px-10">

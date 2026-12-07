@@ -187,13 +187,13 @@ function MyProductsContent() {
     return (
       <EmptyState
         title="You have not saved any products yet"
-        text="Open a Top 5 list and tap the heart on a product. It will show up here so you can follow it."
+        text="Open a Top 10 list and tap the heart on a product. It will show up here so you can follow it."
         action={
           <Link
             href="/dashboard/amazon"
             className="rounded-xl bg-[#00EAFF] px-5 py-2.5 font-semibold text-[#0D181B] hover:opacity-90"
           >
-            Go to the Amazon Top 5
+            Go to the Amazon Top 10
           </Link>
         }
       />

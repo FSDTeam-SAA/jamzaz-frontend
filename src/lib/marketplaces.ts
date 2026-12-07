@@ -55,11 +55,23 @@ export function isMarketplaceId(value: string): value is MarketplaceId {
 }
 
 /**
- * One colour per position in a Top 5 list. The same colour is used for the
+ * One colour per position in a Top 10 list. The same colour is used for the
  * product's card border, its pie slice, its bar and its line, so a user can
  * match a chart to a product at a glance. #1 is the green one (biggest slice).
+ * Ten clearly different neon colours, so no two products in a list look alike.
  */
-export const RANK_COLORS = ["#00FF85", "#00EAFF", "#DF11EE", "#FFD60A", "#915DFF"];
+export const RANK_COLORS = [
+  "#00FF85", // 1 green
+  "#00EAFF", // 2 cyan
+  "#DF11EE", // 3 magenta
+  "#FFD60A", // 4 yellow
+  "#915DFF", // 5 purple
+  "#FF8A1F", // 6 orange
+  "#FF4D6D", // 7 red-pink
+  "#3D7BFF", // 8 blue
+  "#C6FF3D", // 9 lime
+  "#D9E2EC", // 10 silver
+];
 
 export function rankColor(rank: number | undefined) {
   return RANK_COLORS[((rank ?? 1) - 1) % RANK_COLORS.length];

@@ -22,9 +22,9 @@ const coreFeatures: CoreFeature[] = [
   {
     id: 1,
     icon: <TrendingUp className="w-6 h-6" />,
-    title: "Top 5 products",
+    title: "Top 10 products",
     description:
-      "See the Top 5 best-selling products on Amazon, eBay and Walmart.",
+      "See the Top 10 best-selling products on Amazon, eBay and Walmart.",
     iconColor: "bg-cyan-500/30",
   },
   {
@@ -32,7 +32,7 @@ const coreFeatures: CoreFeature[] = [
     icon: <BarChart3 className="w-6 h-6" />,
     title: "One page per marketplace",
     description:
-      "Each marketplace has its own page. Pick one and see its Top 5 right away.",
+      "Each marketplace has its own page. Pick one and see its Top 10 right away.",
     iconColor: "bg-blue-500/30",
   },
   {
@@ -54,9 +54,9 @@ const coreFeatures: CoreFeature[] = [
   {
     id: 5,
     icon: <Layers className="w-6 h-6" />,
-    title: "Top 5 by category",
+    title: "Top 10 by category",
     description:
-      "With the add-on, see the Top 5 in each category, plus a bulk-buy profit calculator.",
+      "With the add-on, see the Top 10 in each category, plus a bulk-buy profit calculator.",
     iconColor: "bg-blue-500/30",
   },
   {

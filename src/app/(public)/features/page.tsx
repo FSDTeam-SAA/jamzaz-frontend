@@ -23,7 +23,7 @@ const platforms = [
     alt: "Amazon logo",
     title: "Amazon",
     description:
-      "See the Top 5 best-selling products on Amazon, with clear pie, bar and line charts.",
+      "See the Top 10 best-selling products on Amazon, with clear pie, bar and line charts.",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const platforms = [
     alt: "eBay logo",
     title: "eBay",
     description:
-      "See the Top 5 trending products on eBay, with simple charts that show how they compare.",
+      "See the Top 10 trending products on eBay, with simple charts that show how they compare.",
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ const platforms = [
     alt: "Walmart logo",
     title: "Walmart",
     description:
-      "See the Top 5 best-selling products on Walmart, all shown here on TrendBurst.",
+      "See the Top 10 best-selling products on Walmart, all shown here on TrendBurst.",
   },
 ];
 
@@ -59,7 +59,7 @@ const steps: WorkStep[] = [
     icon: <Search size={24} />,
     title: "Pick a marketplace",
     description:
-      "Choose Amazon, eBay or Walmart. See the Top 5 products with easy charts.",
+      "Choose Amazon, eBay or Walmart. See the Top 10 products with easy charts.",
     color: "green",
   },
   {
@@ -68,7 +68,7 @@ const steps: WorkStep[] = [
     icon: <Zap size={24} />,
     title: "Upgrade for more",
     description:
-      "Keep going with Basic. Add the add-on to see the Top 5 in every category.",
+      "Keep going with Basic. Add the add-on to see the Top 10 in every category.",
     color: "purple",
   },
 ];

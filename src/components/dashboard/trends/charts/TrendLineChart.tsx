@@ -22,11 +22,14 @@ export default function TrendLineChart({
   field = "trendScore",
   height = "100%",
   valueFormat = (v: number) => String(Math.round(v)),
+  focusKey = null,
 }: {
   series: LineSeries[];
   field?: "trendScore" | "price" | "rank";
   height?: number | `${number}%`;
   valueFormat?: (value: number) => string;
+  /** When set, this line stays bright and the others fade (a Top 10 has many lines). */
+  focusKey?: string | null;
 }) {
   // Merge every product's history into rows keyed by update time.
   const rows = new Map<string, Record<string, number | string>>();
@@ -82,18 +85,22 @@ export default function TrendLineChart({
             return [text, s?.label ?? String(name)];
           }}
         />
-        {series.map((s) => (
-          <Line
-            key={s.key}
-            dataKey={s.key}
-            stroke={s.color}
-            strokeWidth={2.5}
-            dot={{ r: 3, fill: s.color }}
-            activeDot={{ r: 5 }}
-            connectNulls
-            isAnimationActive
-          />
-        ))}
+        {series.map((s) => {
+          const faded = focusKey != null && focusKey !== s.key;
+          return (
+            <Line
+              key={s.key}
+              dataKey={s.key}
+              stroke={s.color}
+              strokeOpacity={faded ? 0.15 : 1}
+              strokeWidth={focusKey === s.key ? 3.5 : 2.5}
+              dot={faded ? false : { r: 3, fill: s.color }}
+              activeDot={{ r: 5 }}
+              connectNulls
+              isAnimationActive
+            />
+          );
+        })}
       </LineChart>
     </ResponsiveContainer>
   );

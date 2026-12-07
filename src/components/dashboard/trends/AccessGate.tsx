@@ -45,7 +45,7 @@ function Paywall() {
         </div>
         <h1 className="text-3xl font-bold text-white">{hadTrial ? "Your free trial has ended" : "Subscribe to see trending products"}</h1>
         <p className="mx-auto max-w-xl text-gray-300">
-          Pick a plan to keep seeing the Top 5 best-selling products on Amazon, eBay and Walmart.
+          Pick a plan to keep seeing the Top 10 best-selling products on Amazon, eBay and Walmart.
           {meta?.lastRefreshedAt && <> The lists were last updated {formatTimeAgo(meta.lastRefreshedAt)}.</>}
         </p>
       </div>

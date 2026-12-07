@@ -92,7 +92,7 @@ export function HeroSection() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-lg text-gray-300 leading-relaxed max-w-lg"
             >
-              Your number 1 e-commerce comparison site. See the Top 5
+              Your number 1 e-commerce comparison site. See the Top 10
               best-selling products on Amazon, eBay and Walmart, with easy
               charts. Built for dropshippers and beginners.
             </motion.p>
@@ -161,7 +161,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          {["3", "Top 5", "48h", "3 days"].map((item, i) => (
+          {["3", "Top 10", "48h", "3 days"].map((item, i) => (
             <div
               key={i}
               className="border border-slate-800/60 rounded-xl bg-black/40 p-6 hover:bg-black/60 transition-all duration-300 flex flex-col items-center justify-center text-center"

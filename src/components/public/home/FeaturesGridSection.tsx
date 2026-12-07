@@ -21,16 +21,16 @@ const features: FeatureCard[] = [
   {
     id: 1,
     icon: <TrendingUp className="w-8 h-8 text-cyan-400" />,
-    title: "Top 5 Trending Products",
+    title: "Top 10 Trending Products",
     description:
-      "See the Top 5 best-selling products on Amazon, eBay and Walmart.",
+      "See the Top 10 best-selling products on Amazon, eBay and Walmart.",
   },
   {
     id: 2,
     icon: <BarChart3 className="w-8 h-8 text-cyan-400" />,
-    title: "Category Top 5",
+    title: "Category Top 10",
     description:
-      "With the add-on, see the Top 5 in each category to find your niche.",
+      "With the add-on, see the Top 10 in each category to find your niche.",
   },
   {
     id: 3,

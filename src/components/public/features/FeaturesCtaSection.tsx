@@ -14,7 +14,7 @@ export interface FeaturesCtaSectionProps {
 /** Call to action at the end of the features page. */
 export function FeaturesCtaSection({
   title = "Ready to Get Started?",
-  description = "Start your 3-day free trial. See the Top 5 products on Amazon, eBay and Walmart today.",
+  description = "Start your 3-day free trial. See the Top 10 products on Amazon, eBay and Walmart today.",
 }: FeaturesCtaSectionProps) {
   const { loggedIn } = useStartHref();
 

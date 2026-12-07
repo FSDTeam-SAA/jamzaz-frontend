@@ -19,7 +19,7 @@ const faqData: FAQItem[] = [
     id: "item-1",
     question: "What does TrendBurst do?",
     answer:
-      "TrendBurst shows you the Top 5 best-selling and trending products on Amazon, eBay and Walmart. Each marketplace has its own page with easy 3D charts (pie, bar and line) and the Top 5 product cards. You can also compare the Top 1 product on every platform.",
+      "TrendBurst shows you the Top 10 best-selling and trending products on Amazon, eBay and Walmart. Each marketplace has its own page with easy 3D charts (pie, bar and line) and the Top 10 product cards. You can also compare the Top 1 product on every platform.",
   },
   {
     id: "item-2",
@@ -43,7 +43,7 @@ const faqData: FAQItem[] = [
     id: "item-5",
     question: "How much does it cost?",
     answer:
-      "Every new account gets a 3-day free trial with full access. After that you need a plan. Basic is £9.99 a month or £99 a year and shows the overall Top 5 on each marketplace. Basic + Add-on gives you everything in Basic, plus the Top 5 for each category, deeper charts and a profit calculator for bulk buys. The add-on price is coming soon.",
+      "Every new account gets a 3-day free trial with full access. After that you need a plan. Basic is £9.99 a month or £99 a year and shows the overall Top 10 on each marketplace. Basic + Add-on gives you everything in Basic, plus the Top 10 for each category, deeper charts and a profit calculator for bulk buys. The add-on price is coming soon.",
   },
   {
     id: "item-6",

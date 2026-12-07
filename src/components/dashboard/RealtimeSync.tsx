@@ -18,7 +18,7 @@ const TOPIC_KEYS: Record<string, readonly unknown[]> = {
 };
 
 /**
- * Keeps the dashboard up to date without reloading: new Top 5 lists, products
+ * Keeps the dashboard up to date without reloading: new Top 10 lists, products
  * saved on another device, plan changes after payment, and so on.
  */
 export function RealtimeSync() {
@@ -39,7 +39,7 @@ export function RealtimeSync() {
   useRealtime(Boolean(user), (event) => {
     refetch(event.topics);
     if (event.action === "data_refreshed") {
-      toast.success("Fresh Top 5 lists just arrived", { description: "The charts and cards now show the latest data." });
+      toast.success("Fresh Top 10 lists just arrived", { description: "The charts and cards now show the latest data." });
     }
     if (event.action === "subscription_updated" || event.action === "payment_received") {
       toast.success("Your plan has been updated");

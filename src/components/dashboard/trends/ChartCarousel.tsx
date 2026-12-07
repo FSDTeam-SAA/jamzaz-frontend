@@ -21,13 +21,17 @@ function ChartLoading() {
 }
 
 const VIEWS = [
-  { id: "pie", title: "Share of sales", hint: "Bigger slice = sells more each month than the others in this Top 5." },
+  { id: "pie", title: "Share of sales", hint: "Bigger slice = sells more each month than the others in this Top 10." },
   { id: "bars", title: "Trend score (0–100)", hint: "Taller bar = hotter product. 100 is the hottest possible." },
-  { id: "line", title: "Trend over the last updates", hint: "A line going up means interest is growing." },
+  {
+    id: "line",
+    title: "Trend over the last updates",
+    hint: "A line going up means interest is growing. Point at a product below to see only its line.",
+  },
 ] as const;
 
 /**
- * The three charts for a Top 5 list. They change every 5 seconds; hovering
+ * The three charts for a Top 10 list. They change every 5 seconds; hovering
  * pauses, and the tabs let the user pick one. Colours match the product cards.
  */
 export function ChartCarousel({ items }: { items: TrendProduct[] }) {
@@ -35,6 +39,12 @@ export function ChartCarousel({ items }: { items: TrendProduct[] }) {
   const [index, setIndex] = useState(0);
   const [hovering, setHovering] = useState(false);
   const [paused, setPaused] = useState(false);
+  // Ten lines at once are a lot: pointing at (or tapping) a product in the
+  // legend keeps its line bright and fades the rest. A tap pins it.
+  const [hoverKey, setHoverKey] = useState<string | null>(null);
+  const [pinnedKey, setPinnedKey] = useState<string | null>(null);
+  // A pin from another list (e.g. after changing category) is ignored.
+  const focusKey = hoverKey ?? (items.some((p) => p.id === pinnedKey) ? pinnedKey : null);
   const running = !paused && !hovering && !reduceMotion;
 
   useEffect(() => {
@@ -44,7 +54,7 @@ export function ChartCarousel({ items }: { items: TrendProduct[] }) {
   }, [running, index]);
 
   const data = items.map((p) => ({ label: `#${p.rank}`, value: p.trendScore, color: rankColor(p.rank) }));
-  // The pie splits estimated monthly sales; trend scores in one Top 5 are often
+  // The pie splits estimated monthly sales; trend scores in one Top 10 are often
   // close together, which would make every slice look the same.
   const hasSales = items.length > 0 && items.every((p) => p.estSales != null && p.estSales > 0);
   const totalSales = hasSales ? items.reduce((sum, p) => sum + (p.estSales ?? 0), 0) : 0;
@@ -69,7 +79,7 @@ export function ChartCarousel({ items }: { items: TrendProduct[] }) {
       className="rounded-3xl border border-white/10 bg-[#111E21] p-4 sm:p-6"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
-      aria-label="Charts for this Top 5 list"
+      aria-label="Charts for this Top 10 list"
     >
       {/* Tabs */}
       <div className="flex flex-wrap items-center gap-2">
@@ -122,24 +132,40 @@ export function ChartCarousel({ items }: { items: TrendProduct[] }) {
           >
             {view.id === "pie" && <TrendPie3D data={pieData} />}
             {view.id === "bars" && <TrendBars3D data={data} />}
-            {view.id === "line" && <TrendLineChart series={series} />}
+            {view.id === "line" && <TrendLineChart series={series} focusKey={focusKey} />}
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* Legend: same colours as the cards below */}
-      <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
-        {items.map((p) => (
-          <li key={p.id} className="flex min-w-0 items-center gap-2 text-sm">
-            <span className="size-3 shrink-0 rounded-full" style={{ background: rankColor(p.rank) }} />
-            <span className="font-semibold" style={{ color: rankColor(p.rank) }}>
-              #{p.rank}
-            </span>
-            <span className="truncate text-gray-300" title={p.name}>
-              {p.name}
-            </span>
-          </li>
-        ))}
+      <ul className="mt-4 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-5">
+        {items.map((p) => {
+          const active = focusKey === p.id;
+          return (
+            <li key={p.id} className="min-w-0">
+              <button
+                type="button"
+                onMouseEnter={() => setHoverKey(p.id)}
+                onMouseLeave={() => setHoverKey(null)}
+                onFocus={() => setHoverKey(p.id)}
+                onBlur={() => setHoverKey(null)}
+                onClick={() => setPinnedKey((key) => (key === p.id ? null : p.id))}
+                aria-pressed={pinnedKey === p.id}
+                className={`flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-left text-sm transition-colors ${
+                  active ? "bg-white/10" : "hover:bg-white/5"
+                } ${focusKey && !active ? "opacity-50" : ""}`}
+              >
+                <span className="size-3 shrink-0 rounded-full" style={{ background: rankColor(p.rank) }} />
+                <span className="font-semibold" style={{ color: rankColor(p.rank) }}>
+                  #{p.rank}
+                </span>
+                <span className="truncate text-gray-300" title={p.name}>
+                  {p.name}
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

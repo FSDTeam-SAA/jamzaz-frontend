@@ -8,7 +8,7 @@ import type { ChartDatum } from "./TrendPie3D";
 
 const MAX_HEIGHT = 3.2;
 
-function Bar({ datum, x, max }: { datum: ChartDatum; x: number; max: number }) {
+function Bar({ datum, x, max, width }: { datum: ChartDatum; x: number; max: number; width: number }) {
   const [hovered, setHovered] = useState(false);
   const height = Math.max((datum.value / max) * MAX_HEIGHT, 0.05);
 
@@ -22,7 +22,7 @@ function Bar({ datum, x, max }: { datum: ChartDatum; x: number; max: number }) {
         }}
         onPointerOut={() => setHovered(false)}
       >
-        <boxGeometry args={[0.75, height, 0.75]} />
+        <boxGeometry args={[width, height, width]} />
         <meshStandardMaterial
           color={datum.color}
           emissive={datum.color}
@@ -46,9 +46,15 @@ function Bar({ datum, x, max }: { datum: ChartDatum; x: number; max: number }) {
   );
 }
 
+// Up to 5 bars keep their full size; more bars share the same total width,
+// so a Top 10 still fits the camera on a phone.
+const FULL_GAP = 1.25;
+const MAX_ROW_WIDTH = 7;
+
 /** 3D bars, one per product, tallest = highest value. */
 export default function TrendBars3D({ data, max = 100 }: { data: ChartDatum[]; max?: number }) {
-  const gap = 1.25;
+  const gap = Math.min(FULL_GAP, MAX_ROW_WIDTH / Math.max(data.length, 1));
+  const barWidth = gap * 0.6;
   const offset = ((data.length - 1) * gap) / 2;
 
   return (
@@ -62,7 +68,7 @@ export default function TrendBars3D({ data, max = 100 }: { data: ChartDatum[]; m
           <meshStandardMaterial color="#1C292A" />
         </mesh>
         {data.map((datum, i) => (
-          <Bar key={datum.label} datum={datum} x={i * gap - offset} max={max} />
+          <Bar key={datum.label} datum={datum} x={i * gap - offset} max={max} width={barWidth} />
         ))}
       </group>
       <OrbitControls

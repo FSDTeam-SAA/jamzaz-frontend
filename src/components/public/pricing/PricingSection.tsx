@@ -25,12 +25,12 @@ const plans: Plan[] = [
   {
     name: "Basic",
     description:
-      "See the overall Top 5 best-selling products on each marketplace.",
+      "See the overall Top 10 best-selling products on each marketplace.",
     prices: { monthly: "9.99", annual: "99" },
     features: [
-      "Overall Top 5 products on Amazon",
-      "Overall Top 5 products on eBay",
-      "Overall Top 5 products on Walmart",
+      "Overall Top 10 products on Amazon",
+      "Overall Top 10 products on eBay",
+      "Overall Top 10 products on Walmart",
       "3D pie, bar and line charts",
       "Data updated every 48 hours",
     ],
@@ -38,13 +38,13 @@ const plans: Plan[] = [
   {
     name: "Basic + Add-on",
     description:
-      "Everything in Basic, plus Top 5 by category and tools to plan bulk buys.",
+      "Everything in Basic, plus Top 10 by category and tools to plan bulk buys.",
     prices: null,
     isPopular: true,
     badge: "Most features",
     features: [
       "Everything in Basic",
-      "Top 5 products for each category",
+      "Top 10 products for each category",
       "Deeper charts",
       "Profit on bulk buys calculator",
     ],
@@ -62,7 +62,7 @@ export function PricingSection() {
           Simple, <span className="text-[#00D1FF]">Transparent</span> Pricing
         </h2>
         <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-          See the Top 5 best-selling products on Amazon, eBay and Walmart. Pick
+          See the Top 10 best-selling products on Amazon, eBay and Walmart. Pick
           the plan that fits you.
         </p>
 
