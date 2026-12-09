@@ -43,7 +43,7 @@ const faqData: FAQItem[] = [
     id: "item-5",
     question: "How much does it cost?",
     answer:
-      "Every new account gets a 3-day free trial with full access. After that you need a plan. Basic is £9.99 a month or £99 a year and shows the overall Top 10 on each marketplace. Basic + Add-on gives you everything in Basic, plus the Top 10 for each category, deeper charts and a profit calculator for bulk buys. The add-on price is coming soon.",
+      "Every new account gets a 3-day free trial with full access. After that you need a plan. Basic is £9.99 a month or £89 a year and shows the overall Top 10 on each marketplace. Basic + Add-on gives you everything in Basic, plus the Top 10 for each category, deeper charts and a profit calculator for bulk buys. The add-on price is coming soon.",
   },
   {
     id: "item-6",
