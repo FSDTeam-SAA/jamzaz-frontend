@@ -26,7 +26,7 @@ const plans: Plan[] = [
     name: "Basic",
     description:
       "See the overall Top 10 best-selling products on each marketplace.",
-    prices: { monthly: "9.99", annual: "89" },
+    prices: { monthly: "9.99", annual: "99" },
     features: [
       "Overall Top 10 products on Amazon",
       "Overall Top 10 products on eBay",
@@ -101,7 +101,7 @@ export function PricingSection() {
             </button>
             {/* Annual saving badge */}
             <div className="absolute -top-3.5 -right-2 sm:-right-14 bg-[#00EAFF] text-black text-[11px] font-bold px-2 py-1 rounded-md shadow-lg whitespace-nowrap">
-              3 months free
+              2 months free
             </div>
           </div>
         </div>
@@ -169,8 +169,8 @@ function PricingCard({
             </div>
             <span className="text-gray-500 text-xs mt-2">
               {billingCycle === "monthly"
-                ? `Or £${plan.prices.annual}/year (3 months free)`
-                : "3 months free compared to monthly"}
+                ? `Or £${plan.prices.annual}/year (2 months free)`
+                : "2 months free compared to monthly"}
             </span>
           </>
         ) : (
