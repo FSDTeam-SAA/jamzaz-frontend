@@ -34,7 +34,7 @@ export default function SuccessPage() {
 
       <Button
         variant="primary"
-        onClick={() => goTo(router, user ? homePathFor(user) : "/login")}
+        onClick={() => goTo(router, user ? homePathFor() : "/login")}
         className="w-full h-12"
       >
         Go to Dashboard

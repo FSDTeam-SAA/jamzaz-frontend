@@ -26,7 +26,7 @@ export function AuthGuard({ role, children }: AuthGuardProps) {
     if (!user) {
       router.replace(`/login?next=${encodeURIComponent(pathname)}`);
     } else if (role && user.role !== role) {
-      goTo(router, homePathFor(user));
+      goTo(router, homePathFor());
     }
   }, [isLoading, isError, user, role, router, pathname]);
 

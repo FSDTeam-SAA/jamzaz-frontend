@@ -38,7 +38,7 @@ export function LoginForm() {
     try {
       const user = await login(data);
       toast.success(`Welcome back, ${user.firstName}!`);
-      goTo(router, homePathFor(user, searchParams.get("next")));
+      goTo(router, homePathFor(searchParams.get("next")));
     } catch (error) {
       if (getApiErrorCode(error) === "EMAIL_NOT_VERIFIED") {
         toast.info(getApiErrorMessage(error));

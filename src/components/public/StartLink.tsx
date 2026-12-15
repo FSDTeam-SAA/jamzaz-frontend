@@ -14,7 +14,7 @@ import { useCurrentUser } from "@/hooks/useAuth";
 export function useStartHref() {
   const { data: user } = useCurrentUser();
   if (!user) return { href: "/signup", loggedIn: false };
-  return { href: user.role === "admin" ? (process.env.NEXT_PUBLIC_ADMIN_URL ?? "/dashboard") : "/dashboard", loggedIn: true };
+  return { href: "/dashboard", loggedIn: true };
 }
 
 export function StartLink({ children, ...props }: Omit<ComponentProps<typeof Link>, "href">) {

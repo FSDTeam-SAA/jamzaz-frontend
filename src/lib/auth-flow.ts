@@ -2,25 +2,23 @@
  * Helpers shared by the auth pages.
  */
 
-import type { User } from "@/types/auth.types";
-
 /** Only same-site paths are allowed as ?next= targets (prevents open redirects). */
 export function safeNextPath(next: string | null | undefined) {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return null;
   return next;
 }
 
-/** The separate admin app (jamzaz-admin-dashboard). Empty when not configured. */
-export const ADMIN_URL = (process.env.NEXT_PUBLIC_ADMIN_URL ?? "").replace(/\/+$/, "");
-
-/** Where a user lands after logging in. Admins go to the admin app when it is configured. */
-export function homePathFor(user: Pick<User, "role">, next?: string | null) {
-  if (user.role === "admin" && ADMIN_URL) return `${ADMIN_URL}/dashboard`;
+/**
+ * Where someone lands after logging in: the ?next= page, else their dashboard.
+ * This site is for customers only; the admin panel is a separate app and is
+ * never linked from here.
+ */
+export function homePathFor(next?: string | null) {
   const target = safeNextPath(next);
   return target && !target.startsWith("/admin") ? target : "/dashboard";
 }
 
-/** Go to a homePathFor() result: in-site paths use the router, the admin app needs a full page load. */
+/** Go to a path: in-site paths use the router, full URLs need a page load. */
 export function goTo(router: { replace: (href: string) => void }, href: string) {
   if (/^https?:\/\//.test(href)) window.location.assign(href);
   else router.replace(href);

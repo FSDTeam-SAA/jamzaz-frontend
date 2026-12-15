@@ -1,8 +1,8 @@
 /**
  * Route guard (Next 16 "proxy", formerly middleware).
  *
- * - /admin/* moved to the separate admin app (jamzaz-admin-dashboard): old
- *   links are forwarded there when NEXT_PUBLIC_ADMIN_URL is set.
+ * This site is for customers only: the admin panel is a separate app
+ * (jamzaz-admin-dashboard) on its own domain and is not reachable from here.
  * - /dashboard/* needs a session: without the session cookie the visitor is
  *   sent to /login straight away. The API is the real enforcement.
  *
@@ -14,15 +14,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "tb_refresh";
-const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-
-  if (ADMIN_URL && (pathname === "/admin" || pathname.startsWith("/admin/"))) {
-    const adminPath = pathname.slice("/admin".length) || "/";
-    return NextResponse.redirect(new URL(`${adminPath}${search}`, ADMIN_URL));
-  }
 
   if (request.cookies.has(SESSION_COOKIE)) {
     return NextResponse.next();
@@ -34,5 +28,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*"],
+  matcher: ["/dashboard/:path*"],
 };
