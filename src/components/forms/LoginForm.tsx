@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useAuth } from "@/hooks/useAuth";
+import { isAdmin, useAuth } from "@/hooks/useAuth";
 import { getApiErrorCode, getApiErrorMessage } from "@/lib/api";
 import { goTo, homePathFor, verifyOtpPath } from "@/lib/auth-flow";
 
@@ -37,6 +37,10 @@ export function LoginForm() {
   async function onSubmit(data: LoginFormData) {
     try {
       const user = await login(data);
+      if (isAdmin(user)) {
+        toast.error("This is an admin account. Admin accounts can't sign in on this website.");
+        return;
+      }
       toast.success(`Welcome back, ${user.firstName}!`);
       goTo(router, homePathFor(searchParams.get("next")));
     } catch (error) {
